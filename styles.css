@@ -173,3 +173,22 @@
 .site-hero .hero-copy p{max-width:700px}
 @media(max-width:950px){.dashboard-layout{grid-template-columns:1fr;gap:26px;padding:28px 0}.dashboard-intro{max-width:760px}.dashboard-guide{max-width:760px}.directory-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.launch-dashboard{padding:27px 0 32px}.dashboard-topline{align-items:flex-start;font-size:7px}.dashboard-topline>span:last-child{text-align:right}.dashboard-layout{padding:23px 0 28px}.dashboard-intro h1{font-size:58px}.dashboard-guide{padding:15px}.dashboard-panel-head{gap:7px}.dashboard-panel-head h2{font-size:27px}.guide-status{font-size:7px}.dashboard-tabs{margin-top:14px}.guide-panel{min-height:220px}.inventory-chart>div{grid-template-columns:91px 1fr 20px}.directory-heading{align-items:flex-start;font-size:8px}.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.directory-grid>a{min-height:55px;padding:7px}.dashboard-disclaimer{text-align:left}.site-hero .hero-inner{padding:65px 0}}
+.launch-dashboard .dashboard-topline{animation:dashboard-arrive .65s ease-out both}
+.launch-dashboard .dashboard-intro>*{animation:dashboard-arrive .75s ease-out both}
+.launch-dashboard .dashboard-intro>*:nth-child(2){animation-delay:.08s}
+.launch-dashboard .dashboard-intro>*:nth-child(3){animation-delay:.16s}
+.launch-dashboard .dashboard-intro>*:nth-child(4){animation-delay:.24s}
+.launch-dashboard .dashboard-intro>*:nth-child(5){animation-delay:.32s}
+.launch-dashboard .dashboard-intro>*:nth-child(6){animation-delay:.4s}
+.launch-dashboard .dashboard-guide{animation:dashboard-arrive .9s .18s ease-out both}
+.launch-dashboard .page-directory{animation:dashboard-arrive .8s .38s ease-out both}
+@keyframes dashboard-arrive{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.dashboard-guide:not(.is-playing) .guide-art .orbit-one{animation:spin 34s linear infinite}
+.dashboard-guide:not(.is-playing) .guide-art .orbit-two{animation:spin 48s linear infinite reverse}
+.dashboard-guide:not(.is-playing) .guide-art .cinema-avatar{animation:avatar-float 5s ease-in-out infinite}
+@keyframes avatar-float{50%{transform:translate(-50%,-4px)}}
+.visual-credit{flex-basis:100%;padding-top:10px;border-top:1px solid #26304488;color:#8792a3;font-size:9px}
+.visual-credit a{color:var(--cyan);text-decoration:none}
+.visual-credit a:hover{color:var(--gold);text-decoration:underline}
+.footer-inner:has(.visual-credit){flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){.launch-dashboard .dashboard-topline,.launch-dashboard .dashboard-intro>*,.launch-dashboard .dashboard-guide,.launch-dashboard .page-directory,.dashboard-guide:not(.is-playing) .guide-art .orbit-one,.dashboard-guide:not(.is-playing) .guide-art .orbit-two,.dashboard-guide:not(.is-playing) .guide-art .cinema-avatar{animation:none!important}}

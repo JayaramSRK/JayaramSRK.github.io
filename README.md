@@ -18,6 +18,10 @@ The home-page introduction uses browser speech synthesis only after a visitor pr
 
 The home page opens with an interactive portfolio dashboard and page directory. Its guide is a local scripted tour, not a connected AI agent; dashboard charts describe site inventory and conceptual methods, not live performance data.
 
+## Visual inspiration
+
+The cinematic opening and scene-based storytelling were informed by [Gireesh Kumar Reddy's cinematic portfolio](https://github.com/gireeshkumarreddy/cinematic-portofilo). This site uses its own original copy, styling, diagrams and assets; the reference project's code, footage and artwork are not included.
+
 The framework page summarizes common PMBOK-aligned practices for education and does not claim a PMP credential, PMI endorsement or substitute for official PMI materials. The site uses static HTML, CSS and JavaScript so it can be edited directly in GitHub.
 
 ## Supply before final publication

@@ -5,6 +5,19 @@
 
   const page = document.body.dataset.page;
   if (page) document.querySelectorAll("[data-page]").forEach((a) => a.classList.toggle("active", a.dataset.page === page));
+  document.querySelectorAll(".footer-inner").forEach((footer) => {
+    if (footer.querySelector(".visual-credit")) return;
+    const credit = document.createElement("span");
+    credit.className = "visual-credit";
+    credit.append("Visual inspiration: ");
+    const source = document.createElement("a");
+    source.href = "https://github.com/gireeshkumarreddy/cinematic-portofilo";
+    source.target = "_blank";
+    source.rel = "noopener noreferrer";
+    source.textContent = "Gireesh Kumar Reddy’s cinematic portfolio";
+    credit.append(source, " · independently adapted");
+    footer.append(credit);
+  });
   if (!document.querySelector(".ticker") && document.querySelector(".masthead")) {
     const ticker = document.createElement("div");
     ticker.className = "ticker";
