@@ -22,6 +22,36 @@
     if (target) target.classList.add("active");
   }));
 
+  document.querySelectorAll(".dashboard-tabs").forEach((tabList) => {
+    const guide = tabList.closest(".dashboard-guide");
+    const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(guide.querySelectorAll('[role="tabpanel"]'));
+    const activate = (tab, moveFocus = false) => {
+      tabs.forEach((item) => {
+        const selected = item === tab;
+        item.setAttribute("aria-selected", String(selected));
+        item.tabIndex = selected ? 0 : -1;
+      });
+      panels.forEach((panel) => { panel.hidden = panel.id !== tab.getAttribute("aria-controls"); });
+      if (moveFocus) tab.focus();
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => activate(tab));
+      tab.addEventListener("keydown", (event) => {
+        let nextIndex;
+        if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+        if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+        if (event.key === "Home") nextIndex = 0;
+        if (event.key === "End") nextIndex = tabs.length - 1;
+        if (nextIndex !== undefined) {
+          event.preventDefault();
+          activate(tabs[nextIndex], true);
+        }
+      });
+    });
+  });
+
   document.querySelectorAll(".issuer-logo").forEach((img) => {
     img.addEventListener("error", () => {
       img.hidden = true;
@@ -59,7 +89,7 @@
     window.clearTimeout(introTimer);
     cinematic?.classList.remove("is-playing");
     introToggle?.setAttribute("aria-pressed", "false");
-    if (introToggle) introToggle.textContent = "Play 20-second intro";
+    if (introToggle) introToggle.textContent = "Play 20-second introduction";
     if (introStatus && message) introStatus.textContent = message;
   };
   if (cinematic && introToggle && introStatus && introScript) {

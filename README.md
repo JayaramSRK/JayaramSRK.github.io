@@ -16,6 +16,8 @@ Portfolio case studies are driven by `data/projects.json`. Each scenario include
 
 The home-page introduction uses browser speech synthesis only after a visitor presses play; the accompanying transcript is always available. The voice depends on the visitor's device and browser.
 
+The home page opens with an interactive portfolio dashboard and page directory. Its guide is a local scripted tour, not a connected AI agent; dashboard charts describe site inventory and conceptual methods, not live performance data.
+
 The framework page summarizes common PMBOK-aligned practices for education and does not claim a PMP credential, PMI endorsement or substitute for official PMI materials. The site uses static HTML, CSS and JavaScript so it can be edited directly in GitHub.
 
 ## Supply before final publication
