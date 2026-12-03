@@ -1,8 +1,104 @@
 [
-{"codename":"PROJECT SENTINEL","title":"Enterprise AI Governance Framework","outcome":"Inventory, risk-tiering, ethics review and model gates make responsible adoption observable.","kpis":[{"value":42,"label":"models inventoried"},{"value":100,"label":"high-risk models reviewed"},{"value":38,"label":"faster approval cycle (%)"}],"tags":["AI GOVERNANCE","NIST AI RMF","ISO 42001"]},
-{"codename":"PROJECT MERIDIAN","title":"Agile-at-Scale Transformation","outcome":"A Scrum + Kanban hybrid connects 12 teams to flow, predictability and release value.","kpis":[{"value":34,"label":"lead time reduction (%)"},{"value":89,"label":"predictability (%)"},{"value":2,"label":"release frequency (x)"}],"tags":["SCRUM","KANBAN","FLOW"]},
-{"codename":"PROJECT AEGIS","title":"Integrated GRC & Compliance Automation","outcome":"Control mapping turns audit preparation into an always-on operating capability.","kpis":[{"value":312,"label":"controls mapped"},{"value":45,"label":"audit prep reduction (%)"},{"value":0,"label":"critical findings"}],"tags":["ISO 27001","SOC 2","PDPA"]},
-{"codename":"PROJECT ORACLE","title":"Portfolio Risk & Value Dashboard","outcome":"Monte Carlo, EVM and RAG signals give the C-suite one decision surface.","kpis":[{"value":28,"label":"programs tracked"},{"value":22,"label":"forecast accuracy lift (%)"},{"value":100,"label":"value at risk visible (%)"}],"tags":["EVM","RAG","MONTE CARLO"]},
-{"codename":"PROJECT VANGUARD","title":"Quality Excellence Program","outcome":"SPC, DMAIC and cost-of-quality measures connect defects to economic impact.","kpis":[{"value":41,"label":"defect density reduction (%)"},{"value":94,"label":"first-pass yield (%)"},{"value":29,"label":"rework reduction (%)"}],"tags":["SPC","SIX SIGMA","QUALITY"]},
-{"codename":"PROJECT NEXUS","title":"Digital Transformation PMO Playbook","outcome":"Stage gates, benefits tracking and adoption signals make transformation durable.","kpis":[{"value":92,"label":"benefits tracked (%)"},{"value":78,"label":"adoption (%)"},{"value":87,"label":"on-time delivery (%)"}],"tags":["PMO","BENEFITS","CHANGE"]}
+  {
+    "codename": "PROJECT SENTINEL",
+    "title": "Enterprise AI Governance",
+    "problem": "AI experiments are spreading faster than teams can identify their owners, assess risk or explain which decisions need human review.",
+    "constraints": "Fragmented model records, uneven documentation and limited review capacity make a one-size-fits-all approval gate impractical.",
+    "approach": "Create a use-case inventory, assign business owners, tier risk, define proportionate assessment gates and monitor exceptions after release.",
+    "outputs": "Use-case inventory, risk-tiering rubric, ownership map, review checklist and monitoring dashboard.",
+    "lesson": "A registry is only useful when it stays current. Make updates part of the delivery workflow and preserve human accountability for consequential decisions.",
+    "criticalQuestion": "Which decisions still require a human owner when a model appears confident?",
+    "outcome": "A hypothetical operating model makes responsible adoption and oversight observable.",
+    "kpis": [
+      { "value": 42, "label": "illustrative use cases inventoried" },
+      { "value": 100, "label": "high-risk cases reviewed (%)" },
+      { "value": 38, "label": "approval cycle improvement (%)" }
+    ],
+    "tags": ["AI GOVERNANCE", "NIST AI RMF", "ISO/IEC 42001"]
+  },
+  {
+    "codename": "PROJECT MERIDIAN",
+    "title": "Agile-at-Scale Transformation",
+    "problem": "Teams start substantial work but releases arrive unpredictably, with dependencies and queues obscuring where delivery is getting stuck.",
+    "constraints": "Teams have different release cadences, shared specialists are a bottleneck and velocity is not comparable across teams.",
+    "approach": "Map value streams, visualize work, set context-specific WIP policies, coordinate dependencies and review lead time alongside customer outcomes.",
+    "outputs": "Value-stream map, team flow boards, dependency review, release calendar and delivery-health dashboard.",
+    "lesson": "More story points do not prove more value. Optimize for shorter feedback loops and outcomes instead of comparing team velocity.",
+    "criticalQuestion": "Where is work waiting, and what evidence shows that removing this queue improves customer outcomes?",
+    "outcome": "A hypothetical Scrum and Kanban blend connects team autonomy with clearer flow and release decisions.",
+    "kpis": [
+      { "value": 34, "label": "lead time improvement (%)" },
+      { "value": 89, "label": "forecast reliability (%)" },
+      { "value": 2, "label": "release frequency multiplier" }
+    ],
+    "tags": ["SCRUM", "KANBAN", "VALUE STREAMS"]
+  },
+  {
+    "codename": "PROJECT AEGIS",
+    "title": "Integrated GRC & Evidence Automation",
+    "problem": "Audit preparation relies on scattered spreadsheets, repeated evidence requests and controls with unclear ownership.",
+    "constraints": "Several standards overlap, evidence has different retention needs and process owners cannot review every control at once.",
+    "approach": "Map obligations to control objectives, identify accountable owners, automate repeatable evidence collection and route exceptions for review.",
+    "outputs": "Control library, requirements crosswalk, evidence schedule, ownership matrix, gap register and review pack.",
+    "lesson": "Automating collection does not prove a control is effective. Owners still need to validate evidence quality and address exceptions.",
+    "criticalQuestion": "Are these genuinely distinct controls, or duplicate descriptions of the same risk treatment?",
+    "outcome": "A hypothetical control operating model reduces repetitive preparation while keeping review accountable.",
+    "kpis": [
+      { "value": 312, "label": "illustrative controls mapped" },
+      { "value": 45, "label": "preparation effort improvement (%)" },
+      { "value": 0, "label": "open critical gaps at review" }
+    ],
+    "tags": ["GRC", "ISO 27001", "CONTROL EVIDENCE"]
+  },
+  {
+    "codename": "PROJECT ORACLE",
+    "title": "Portfolio Risk & Value Observatory",
+    "problem": "Portfolio decisions use disconnected schedules, financials and risk logs, so leaders see emerging exposure after options have narrowed.",
+    "constraints": "Source data has uneven quality, initiatives use different definitions and forecast precision can be misleading.",
+    "approach": "Agree decision-grade data definitions, combine delivery and financial signals, test forecast scenarios and record decision thresholds.",
+    "outputs": "Portfolio data dictionary, integrated risk view, forecast scenarios, value-at-risk register and executive decision log.",
+    "lesson": "A forecast is a decision aid, not certainty. Explain assumptions and sensitivities before presenting a single headline number.",
+    "criticalQuestion": "Which assumption would change the recommendation, and who is accountable for validating it?",
+    "outcome": "A hypothetical portfolio cockpit connects risk signals with explicit investment choices.",
+    "kpis": [
+      { "value": 28, "label": "illustrative initiatives in view" },
+      { "value": 22, "label": "forecast quality improvement (%)" },
+      { "value": 100, "label": "priority risks with owners (%)" }
+    ],
+    "tags": ["EVM", "SCENARIO ANALYSIS", "PORTFOLIO RISK"]
+  },
+  {
+    "codename": "PROJECT VANGUARD",
+    "title": "Quality & Process Improvement",
+    "problem": "Recurring defects and rework affect delivery, but inconsistent definitions make it difficult to distinguish systemic causes from noise.",
+    "constraints": "Baselines are incomplete, inspection practices differ and a local process change could shift defects elsewhere.",
+    "approach": "Define defect measures, segment the data, test root-cause hypotheses, pilot countermeasures and monitor process stability.",
+    "outputs": "Process map, defect Pareto, cause analysis, improvement experiment, control plan and cost-of-quality view.",
+    "lesson": "Check the measurement system and process stability before interpreting a change as improvement.",
+    "criticalQuestion": "Is the observed reduction sustained, statistically meaningful and free from downstream quality trade-offs?",
+    "outcome": "A hypothetical DMAIC improvement cycle ties defect prevention to operational measures.",
+    "kpis": [
+      { "value": 41, "label": "defect density improvement (%)" },
+      { "value": 94, "label": "first-pass yield (%)" },
+      { "value": 29, "label": "rework effort improvement (%)" }
+    ],
+    "tags": ["DMAIC", "SPC", "COST OF QUALITY"]
+  },
+  {
+    "codename": "PROJECT NEXUS",
+    "title": "Transformation PMO & Benefits Realization",
+    "problem": "Programs report activity and milestones, but benefit ownership, user adoption and post-launch impact are hard to trace.",
+    "constraints": "Change capacity is limited, baseline measures vary and benefits may depend on operational teams outside the delivery plan.",
+    "approach": "Connect outcomes to a benefits map, assign owners, tailor stage gates, assess change impacts and monitor adoption beyond launch.",
+    "outputs": "Benefits map, accountable-owner register, change-impact plan, stage-gate checklist and adoption dashboard.",
+    "lesson": "Go-live is a delivery milestone, not proof of value. Keep benefit measures and ownership active through operational adoption.",
+    "criticalQuestion": "If users complete the new workflow but the business measure does not move, what should change next?",
+    "outcome": "A hypothetical PMO playbook makes value, change capacity and delivery choices visible together.",
+    "kpis": [
+      { "value": 92, "label": "benefit measures with owners (%)" },
+      { "value": 78, "label": "adoption signal (%)" },
+      { "value": 87, "label": "milestone reliability (%)" }
+    ],
+    "tags": ["PMBOK-ALIGNED", "BENEFITS", "CHANGE ADOPTION"]
+  }
 ]

@@ -12,7 +12,11 @@ Push the `main` branch to `JayaramSRK/JayaramSRK.github.io`. GitHub Pages serves
 
 ## Edit the data
 
-Portfolio cards are driven by `data/projects.json`. Replace the clearly labelled illustrative values with verified case data, then update the project URLs and supporting evidence. The site uses only static HTML, CSS and JavaScript so it can be edited directly in GitHub.
+Portfolio case studies are driven by `data/projects.json`. Each scenario includes a problem, constraints, approach, outputs, lesson, critical-thinking question and illustrative measures. Replace hypothetical examples with approved, verifiable case evidence before presenting them as actual work.
+
+The home-page introduction uses browser speech synthesis only after a visitor presses play; the accompanying transcript is always available. The voice depends on the visitor's device and browser.
+
+The framework page summarizes common PMBOK-aligned practices for education and does not claim a PMP credential, PMI endorsement or substitute for official PMI materials. The site uses static HTML, CSS and JavaScript so it can be edited directly in GitHub.
 
 ## Supply before final publication
 
