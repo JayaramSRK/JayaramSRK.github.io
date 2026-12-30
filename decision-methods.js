@@ -96,6 +96,90 @@ export function optimizePortfolio(items, budget) {
   return best;
 }
 
+export function paretoAnalysis(items, threshold = 0.8) {
+  if (!Array.isArray(items) || items.length === 0 || !Number.isFinite(threshold) || threshold <= 0 || threshold > 1) {
+    throw new RangeError("Provide categories and a threshold greater than 0 and no greater than 1.");
+  }
+  for (const item of items) {
+    if (!item.name || !Number.isFinite(item.value) || item.value < 0) {
+      throw new RangeError("Each category needs a name and a non-negative value.");
+    }
+  }
+  const total = items.reduce((sum, item) => sum + item.value, 0);
+  if (total <= 0) throw new RangeError("The total category value must be greater than zero.");
+  let cumulative = 0;
+  return [...items].sort((a, b) => b.value - a.value || a.name.localeCompare(b.name)).map((item) => {
+    const previousCumulative = cumulative;
+    const share = item.value / total;
+    cumulative += share;
+    return {
+      ...item,
+      share,
+      cumulative: Math.min(cumulative, 1),
+      inVitalFew: previousCumulative < threshold
+    };
+  });
+}
+
+export function calculateCriticalPath(tasks) {
+  if (!Array.isArray(tasks) || tasks.length === 0 || tasks.length > 100) {
+    throw new RangeError("Provide between 1 and 100 tasks.");
+  }
+  const byId = new Map();
+  for (const task of tasks) {
+    if (!task.id || !task.name || byId.has(task.id) || !Number.isFinite(task.duration) || task.duration < 0 || !Array.isArray(task.predecessors)) {
+      throw new RangeError("Each task needs a unique ID, name, non-negative duration, and predecessor list.");
+    }
+    if (new Set(task.predecessors).size !== task.predecessors.length || task.predecessors.includes(task.id)) {
+      throw new RangeError("Predecessors must be unique and cannot include the task itself.");
+    }
+    byId.set(task.id, task);
+  }
+
+  const successors = new Map(tasks.map((task) => [task.id, []]));
+  const indegree = new Map(tasks.map((task) => [task.id, 0]));
+  for (const task of tasks) {
+    for (const predecessor of task.predecessors) {
+      if (!byId.has(predecessor)) throw new RangeError(`Task ${task.id} references unknown predecessor ${predecessor}.`);
+      successors.get(predecessor).push(task.id);
+      indegree.set(task.id, indegree.get(task.id) + 1);
+    }
+  }
+
+  const queue = tasks.filter((task) => indegree.get(task.id) === 0).map((task) => task.id);
+  const order = [];
+  for (let cursor = 0; cursor < queue.length; cursor += 1) {
+    const id = queue[cursor];
+    order.push(id);
+    for (const successor of successors.get(id)) {
+      indegree.set(successor, indegree.get(successor) - 1);
+      if (indegree.get(successor) === 0) queue.push(successor);
+    }
+  }
+  if (order.length !== tasks.length) throw new RangeError("The dependency graph contains a cycle.");
+
+  const schedule = new Map();
+  for (const id of order) {
+    const task = byId.get(id);
+    const earliestStart = task.predecessors.reduce((start, predecessor) => Math.max(start, schedule.get(predecessor).earliestFinish), 0);
+    schedule.set(id, { ...task, earliestStart, earliestFinish: earliestStart + task.duration });
+  }
+  const projectDuration = Math.max(...[...schedule.values()].map((task) => task.earliestFinish));
+  for (const id of [...order].reverse()) {
+    const task = schedule.get(id);
+    const nextTasks = successors.get(id);
+    const latestFinish = nextTasks.length
+      ? Math.min(...nextTasks.map((successor) => schedule.get(successor).latestStart))
+      : projectDuration;
+    const latestStart = latestFinish - task.duration;
+    task.latestFinish = latestFinish;
+    task.latestStart = latestStart;
+    task.slack = latestStart - task.earliestStart;
+    task.critical = Math.abs(task.slack) < 1e-9;
+  }
+  return { projectDuration, tasks: order.map((id) => schedule.get(id)) };
+}
+
 function numberFrom(id, minimum, maximum = Number.POSITIVE_INFINITY, integer = false) {
   const input = document.getElementById(id);
   const value = input.valueAsNumber;
@@ -220,6 +304,89 @@ function updateOptimization() {
   message("optimization-message", "Exact result for this small synthetic set; dependencies and mandatory constraints are not modeled.");
 }
 
+function updatePareto() {
+  const items = [...document.querySelectorAll("[data-pareto]")].map((row) => ({
+    name: row.dataset.pareto,
+    value: row.querySelector("input").valueAsNumber
+  }));
+  const results = document.getElementById("pareto-results");
+  results.replaceChildren();
+  try {
+    for (const item of paretoAnalysis(items)) {
+      const entry = document.createElement("li");
+      const head = document.createElement("div");
+      head.className = "decision-result-head";
+      const label = document.createElement("strong");
+      label.textContent = item.name;
+      const detail = document.createElement("span");
+      detail.textContent = `${item.value} · ${(item.share * 100).toFixed(1)}% · cumulative ${(item.cumulative * 100).toFixed(1)}%${item.inVitalFew ? " · vital-few set" : ""}`;
+      const bar = document.createElement("div");
+      bar.className = "decision-bar";
+      const fill = document.createElement("i");
+      fill.style.width = `${item.cumulative * 100}%`;
+      bar.append(fill);
+      head.append(label, detail);
+      entry.append(head, bar);
+      results.append(entry);
+    }
+    message("pareto-message", "The 80% threshold is a prioritization aid; validate category quality, severity, and causes.");
+  } catch (error) {
+    message("pareto-message", error.message, true);
+  }
+}
+
+function updateCriticalPath() {
+  const tasks = [...document.querySelectorAll("[data-task]")].map((row) => ({
+    id: row.dataset.task,
+    name: row.dataset.taskName,
+    duration: row.querySelector("[data-task-duration]").valueAsNumber,
+    predecessors: row.querySelector("[data-task-predecessors]").value.split(",").map((id) => id.trim()).filter(Boolean)
+  }));
+  const output = document.getElementById("critical-path-results");
+  output.replaceChildren();
+  try {
+    const result = calculateCriticalPath(tasks);
+    const table = document.createElement("table");
+    table.className = "decision-table";
+    const head = document.createElement("thead");
+    const headerRow = document.createElement("tr");
+    for (const heading of ["Task", "Predecessors", "ES", "EF", "LS", "LF", "Float"]) {
+      const cell = document.createElement("th");
+      cell.scope = "col";
+      cell.textContent = heading;
+      headerRow.append(cell);
+    }
+    head.append(headerRow);
+    const body = document.createElement("tbody");
+    const display = (value) => Number.isInteger(value) ? String(value) : value.toFixed(1);
+    for (const task of result.tasks) {
+      const row = document.createElement("tr");
+      if (task.critical) row.className = "critical-row";
+      const values = [
+        `${task.id} · ${task.name}${task.critical ? " · critical" : ""}`,
+        task.predecessors.join(", ") || "—",
+        display(task.earliestStart),
+        display(task.earliestFinish),
+        display(task.latestStart),
+        display(task.latestFinish),
+        display(task.slack)
+      ];
+      for (const value of values) {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.append(cell);
+      }
+      body.append(row);
+    }
+    table.append(head, body);
+    output.append(table);
+    const criticalTasks = result.tasks.filter((task) => task.critical).map((task) => task.id);
+    message("critical-path-message", `Modeled duration: ${result.projectDuration} weeks · zero-float tasks: ${criticalTasks.join(", ")}.`);
+  } catch (error) {
+    message("critical-path-message", error.message, true);
+  }
+}
+
 function installDecisionTabs() {
   const grid = document.querySelector(".decision-grid");
   if (!grid) return;
@@ -228,12 +395,14 @@ function installDecisionTabs() {
 
   const styles = document.createElement("style");
   styles.textContent = `
-    .decision-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 18px;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+    .decision-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
     .decision-tabs [role=tab]{min-height:58px;padding:10px 14px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--muted);font:600 .84rem var(--sans);text-align:left;cursor:pointer;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
     .decision-tabs [role=tab]:hover{background:rgba(232,236,244,.05);color:var(--platinum);transform:translateY(-1px)}
     .decision-tabs [aria-selected=true]{border-color:var(--gold);background:linear-gradient(135deg,rgba(201,162,75,.2),rgba(61,224,255,.08));color:var(--platinum);box-shadow:0 8px 24px rgba(0,0,0,.2)}
     .decision-tabs [role=tab]:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
     .decision-card[hidden]{display:none}
+    .decision-table .critical-row{background:rgba(201,162,75,.08)}
+    .decision-table .critical-row td:first-child{color:var(--gold)}
     @media(max-width:760px){.decision-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:430px){.decision-tabs{grid-template-columns:1fr}}
   `;
@@ -295,8 +464,12 @@ if (typeof document !== "undefined") {
   document.querySelectorAll("#case-cost, #case-benefit, #case-rate, #case-years").forEach((input) => input.addEventListener("input", updateScenario));
   document.getElementById("simulate-button").addEventListener("click", updateSimulation);
   document.querySelectorAll("#portfolio-budget, [data-investment] input").forEach((input) => input.addEventListener("input", updateOptimization));
+  document.querySelectorAll("[data-pareto] input").forEach((input) => input.addEventListener("input", updatePareto));
+  document.querySelectorAll("[data-task-duration], [data-task-predecessors]").forEach((input) => input.addEventListener("input", updateCriticalPath));
   updatePriorities();
   updateScenario();
   updateSimulation();
   updateOptimization();
+  updatePareto();
+  updateCriticalPath();
 }
