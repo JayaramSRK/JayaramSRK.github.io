@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Interactive, transparent business decision-method demos for portfolio prioritization, scenario valuation, risk simulation, and budget optimization.">
+    <meta name="description" content="Six interactive business decision methods for portfolio prioritization, valuation, risk simulation, scheduling, and constrained optimization.">
     <meta property="og:title" content="Decision Methods Lab | JAYARAMSRK">
-    <meta property="og:description" content="Explore four explainable decision methods with synthetic inputs and visible assumptions.">
+    <meta property="og:description" content="Explore six explainable decision methods with synthetic inputs and visible assumptions.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="styles.css">
@@ -65,7 +65,7 @@
         <div class="shell decision-intro">
           <div class="overline">Decision methods / interactive lab</div>
           <h1>Make the logic visible.<br><em>Challenge the assumptions.</em></h1>
-          <p>Four small, explainable methods for executive portfolio choices: weighted prioritization, scenario valuation, Monte Carlo risk analysis, and budget-constrained optimization.</p>
+          <p>Six explainable methods for executive portfolio choices: weighted prioritization, Pareto analysis, scenario valuation, Monte Carlo risk analysis, critical-path scheduling, and budget-constrained optimization.</p>
           <p class="decision-footnote">All values and workstreams are synthetic examples for demonstration—not client data, forecasts, or claimed outcomes.</p>
         </div>
       </section>
@@ -88,7 +88,7 @@
                   <tbody>
                     <tr data-priority="Platform resilience"><th scope="row">Platform resilience</th><td><input aria-label="Platform resilience strategic fit" type="number" min="1" max="5" step="1" value="4"></td><td><input aria-label="Platform resilience value potential" type="number" min="1" max="5" step="1" value="3"></td><td><input aria-label="Platform resilience delivery readiness" type="number" min="1" max="5" step="1" value="5"></td></tr>
                     <tr data-priority="AI service desk pilot"><th scope="row">AI service desk pilot</th><td><input aria-label="AI service desk pilot strategic fit" type="number" min="1" max="5" step="1" value="5"></td><td><input aria-label="AI service desk pilot value potential" type="number" min="1" max="5" step="1" value="4"></td><td><input aria-label="AI service desk pilot delivery readiness" type="number" min="1" max="5" step="1" value="3"></td></tr>
-                    <tr data-priority="Workflow automation"><th scope="row">Workflow automation</th><td><input aria-label="Workflow automation strategic fit" type="number" min="1" max="5" step="1" value="3"></td><td><input aria-label="Workflow automation value potential" type="number" min="1" max="5" step="1" value="5"></td><td><input aria-label="Workflow automation delivery readiness" type="number" min="1" max="5" step="1" value="4"></td></tr>
+                    <tr data-priority="Workflow automation"><th scope="row">Workflow automation strategic fit" type="number" min="1" max="5" step="1" value="3"></td><td><input aria-label="Workflow automation value potential" type="number" min="1" max="5" step="1" value="5"></td><td><input aria-label="Workflow automation delivery readiness" type="number" min="1" max="5" step="1" value="4"></td></tr>
                   </tbody>
                 </table>
               </div>
@@ -134,7 +134,7 @@
               <div class="overline">04 / Exact knapsack</div>
               <h2>Optimize within a budget</h2>
               <p>Choose the combination with the highest illustrative value under a fixed budget. This exhaustive 0/1 knapsack search is exact for this small set.</p>
-              <label class="decision-fields">Available budget ($M)<input class="decision-input" id="portfolio-budget" type="number" min="0" step="0.1" value="1.8"></label>
+              <div class="decision-fields"><label>Available budget ($M)<input class="decision-input" id="portfolio-budget" type="number" min="0" step="0.1" value="1.8"></label></div>
               <div class="table-wrap">
                 <table class="decision-table">
                   <caption class="decision-footnote">Synthetic workstreams · cost and value in $M</caption>
@@ -150,6 +150,46 @@
               </div>
               <p id="optimization-message" class="decision-message" role="status" aria-live="polite"></p>
               <div id="optimization-results" class="decision-output" aria-live="polite"></div>
+            </article>
+
+            <article class="panel decision-card">
+              <div class="overline">05 / Pareto</div>
+              <h2>Find the vital few</h2>
+              <p>Rank synthetic issue categories by frequency and show cumulative share. Frequency is a prioritization signal—not severity or proof of root cause.</p>
+              <table class="decision-table">
+                <caption class="decision-footnote">Illustrative issue counts · adjust the inputs</caption>
+                <thead><tr><th scope="col">Category</th><th scope="col">Count</th></tr></thead>
+                <tbody>
+                  <tr data-pareto="Service interruptions"><th scope="row">Service interruptions</th><td><input aria-label="Service interruption count" type="number" min="0" step="1" value="42"></td></tr>
+                  <tr data-pareto="Access delays"><th scope="row">Access delays</th><td><input aria-label="Access delay count" type="number" min="0" step="1" value="24"></td></tr>
+                  <tr data-pareto="Data defects"><th scope="row">Data defects</th><td><input aria-label="Data defect count" type="number" min="0" step="1" value="18"></td></tr>
+                  <tr data-pareto="Approval rework"><th scope="row">Approval rework</th><td><input aria-label="Approval rework count" type="number" min="0" step="1" value="11"></td></tr>
+                  <tr data-pareto="Training requests"><th scope="row">Training requests</th><td><input aria-label="Training request count" type="number" min="0" step="1" value="5"></td></tr>
+                </tbody>
+              </table>
+              <p id="pareto-message" class="decision-message" role="status" aria-live="polite"></p>
+              <ol id="pareto-results" class="decision-results" aria-label="Pareto-ranked categories"></ol>
+            </article>
+
+            <article class="panel decision-card">
+              <div class="overline">06 / Critical path</div>
+              <h2>Expose schedule drivers</h2>
+              <p>Calculate earliest/latest dates and float across a dependency network. Edit durations and predecessors to test schedule scenarios.</p>
+              <table class="decision-table">
+                <caption class="decision-footnote">Synthetic work plan · durations in weeks · predecessors are task IDs</caption>
+                <thead><tr><th scope="col">Workstream</th><th scope="col">Weeks</th><th scope="col">Depends on</th></tr></thead>
+                <tbody>
+                  <tr data-task="A" data-task-name="Scope & sponsor alignment"><th scope="row">A · Scope &amp; sponsor</th><td><input aria-label="Scope and sponsor duration in weeks" data-task-duration type="number" min="0" step="0.5" value="2"></td><td><input aria-label="Scope and sponsor predecessors" data-task-predecessors value=""></td></tr>
+                  <tr data-task="B" data-task-name="Data access"><th scope="row">B · Data access</th><td><input aria-label="Data access duration in weeks" data-task-duration type="number" min="0" step="0.5" value="4"></td><td><input aria-label="Data access predecessors" data-task-predecessors value="A"></td></tr>
+                  <tr data-task="C" data-task-name="Operating model"><th scope="row">C · Operating model</th><td><input aria-label="Operating model duration in weeks" data-task-duration type="number" min="0" step="0.5" value="3"></td><td><input aria-label="Operating model predecessors" data-task-predecessors value="A"></td></tr>
+                  <tr data-task="D" data-task-name="Build & integrate"><th scope="row">D · Build &amp; integrate</th><td><input aria-label="Build and integrate duration in weeks" data-task-duration type="number" min="0" step="0.5" value="5"></td><td><input aria-label="Build and integrate predecessors" data-task-predecessors value="B, C"></td></tr>
+                  <tr data-task="E" data-task-name="Control validation"><th scope="row">E · Control validation</th><td><input aria-label="Control validation duration in weeks" data-task-duration type="number" min="0" step="0.5" value="3"></td><td><input aria-label="Control validation predecessors" data-task-predecessors value="D"></td></tr>
+                  <tr data-task="F" data-task-name="Pilot readiness"><th scope="row">F · Pilot readiness</th><td><input aria-label="Pilot readiness duration in weeks" data-task-duration type="number" min="0" step="0.5" value="2"></td><td><input aria-label="Pilot readiness predecessors" data-task-predecessors value="C"></td></tr>
+                  <tr data-task="G" data-task-name="Go-live decision"><th scope="row">G · Go-live decision</th><td><input aria-label="Go-live decision duration in weeks" data-task-duration type="number" min="0" step="0.5" value="1"></td><td><input aria-label="Go-live decision predecessors" data-task-predecessors value="E, F"></td></tr>
+                </tbody>
+              </table>
+              <p id="critical-path-message" class="decision-message" role="status" aria-live="polite"></p>
+              <div id="critical-path-results" class="decision-output" aria-live="polite"></div>
             </article>
           </div>
           <aside class="decision-guardrail"><strong>Decision-quality guardrail</strong><br>These demos teach mechanics, not prescribe decisions. Replace sample inputs with permissioned, decision-grade data; record owners, assumptions, uncertainty, dependencies, and downside cases. Do not enter confidential information here.</aside>
