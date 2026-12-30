@@ -14,6 +14,10 @@ Push the `main` branch to `JayaramSRK/JayaramSRK.github.io`. GitHub Pages serves
 
 Portfolio case studies are driven by `data/projects.json`. Each scenario includes a problem, constraints, approach, outputs, lesson, critical-thinking question and illustrative measures. Replace hypothetical examples with approved, verifiable case evidence before presenting them as actual work.
 
+See [case-study evidence and decision methods](docs/case-study-evidence.md) for the evidence standard and practical analysis techniques used to frame scenarios. Pareto, sensitivity, scenario, and probabilistic methods are decision aids; their assumptions and limits should travel with every conclusion.
+
+The learning and credentials page is driven by `data/credentials.json`. It separates courses, introductory learning, training series, simulations, accreditations, and credentials by type. Completion titles are published as supplied by the profile owner; issuer icons are visual identifiers, not independent verification. Business impact and ROI sections describe potential measures, not claimed results.
+
 The home-page introduction uses browser speech synthesis only after a visitor presses play; the accompanying transcript is always available. The voice depends on the visitor's device and browser.
 
 The home page opens with an interactive portfolio dashboard and page directory. Its guide is a local scripted tour, not a connected AI agent; dashboard charts describe site inventory and conceptual methods, not live performance data.
