@@ -220,7 +220,77 @@ function updateOptimization() {
   message("optimization-message", "Exact result for this small synthetic set; dependencies and mandatory constraints are not modeled.");
 }
 
+function installDecisionTabs() {
+  const grid = document.querySelector(".decision-grid");
+  if (!grid) return;
+  const panels = [...grid.children].filter((child) => child.classList.contains("decision-card"));
+  if (panels.length < 2) return;
+
+  const styles = document.createElement("style");
+  styles.textContent = `
+    .decision-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 18px;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+    .decision-tabs [role=tab]{min-height:58px;padding:10px 14px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--muted);font:600 .84rem var(--sans);text-align:left;cursor:pointer;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+    .decision-tabs [role=tab]:hover{background:rgba(232,236,244,.05);color:var(--platinum);transform:translateY(-1px)}
+    .decision-tabs [aria-selected=true]{border-color:var(--gold);background:linear-gradient(135deg,rgba(201,162,75,.2),rgba(61,224,255,.08));color:var(--platinum);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+    .decision-tabs [role=tab]:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+    .decision-card[hidden]{display:none}
+    @media(max-width:760px){.decision-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:430px){.decision-tabs{grid-template-columns:1fr}}
+  `;
+  document.head.append(styles);
+
+  const tabList = document.createElement("div");
+  tabList.className = "decision-tabs";
+  tabList.setAttribute("role", "tablist");
+  tabList.setAttribute("aria-label", "Decision method demos");
+  const tabs = panels.map((panel, index) => {
+    const title = panel.querySelector("h2").textContent.trim();
+    const tab = document.createElement("button");
+    tab.type = "button";
+    tab.id = `decision-tab-${index + 1}`;
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", `decision-panel-${index + 1}`);
+    tab.setAttribute("aria-selected", String(index === 0));
+    tab.tabIndex = index === 0 ? 0 : -1;
+    tab.textContent = `${String(index + 1).padStart(2, "0")}  ${title}`;
+    panel.id = `decision-panel-${index + 1}`;
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", tab.id);
+    panel.tabIndex = 0;
+    panel.hidden = index !== 0;
+    tabList.append(tab);
+    return tab;
+  });
+
+  const activate = (index, moveFocus = false) => {
+    tabs.forEach((tab, tabIndex) => {
+      const selected = tabIndex === index;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      panels[tabIndex].hidden = !selected;
+    });
+    if (moveFocus) tabs[index].focus();
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => activate(index));
+    tab.addEventListener("keydown", (event) => {
+      let nextIndex;
+      if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+      if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+      if (event.key === "Home") nextIndex = 0;
+      if (event.key === "End") nextIndex = tabs.length - 1;
+      if (nextIndex !== undefined) {
+        event.preventDefault();
+        activate(nextIndex, true);
+      }
+    });
+  });
+  grid.before(tabList);
+}
+
 if (typeof document !== "undefined") {
+  installDecisionTabs();
   document.querySelectorAll("[data-priority] input, #weight-fit, #weight-value, #weight-readiness").forEach((input) => input.addEventListener("input", updatePriorities));
   document.querySelectorAll("#case-cost, #case-benefit, #case-rate, #case-years").forEach((input) => input.addEventListener("input", updateScenario));
   document.getElementById("simulate-button").addEventListener("click", updateSimulation);
