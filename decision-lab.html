@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Interactive, transparent business decision-method demos for portfolio prioritization, scenario valuation, risk simulation, and budget optimization.">
+    <meta property="og:title" content="Decision Methods Lab | JAYARAMSRK">
+    <meta property="og:description" content="Explore four explainable decision methods with synthetic inputs and visible assumptions.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <title>Decision Methods Lab | JAYARAMSRK</title>
+    <style>
+      .decision-intro{max-width:760px}
+      .decision-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+      .decision-card{padding:clamp(20px,3vw,34px);min-width:0}
+      .decision-card h2{margin:.25rem 0 .75rem;font-size:clamp(1.35rem,2.4vw,2rem)}
+      .decision-card p{color:var(--muted);line-height:1.65}
+      .decision-table{width:100%;border-collapse:collapse;margin:18px 0}
+      .decision-table th,.decision-table td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+      .decision-table th{color:var(--muted);font:600 .72rem var(--mono);letter-spacing:.04em}
+      .decision-table input,.decision-input{width:100%;min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--graphite);color:var(--platinum);font:500 .95rem var(--sans)}
+      .decision-table input{max-width:78px}
+      .decision-table input:focus,.decision-input:focus{outline:2px solid var(--cyan);outline-offset:2px}
+      .decision-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+      .decision-fields label{display:grid;gap:6px;color:var(--muted);font-size:.85rem}
+      .decision-results{margin:18px 0 0;padding:0;list-style:none}
+      .decision-results li{padding:12px 0;border-bottom:1px solid var(--line)}
+      .decision-result-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+      .decision-result-head strong{color:var(--platinum)}
+      .decision-result-head span,.decision-footnote{color:var(--muted);font:400 .78rem var(--mono)}
+      .decision-bar{height:7px;margin-top:8px;border-radius:99px;background:var(--line);overflow:hidden}
+      .decision-bar i{display:block;height:100%;background:var(--gold);border-radius:inherit}
+      .decision-message{min-height:1.4em;margin:.75rem 0 0;color:var(--cyan);font-size:.86rem}
+      .decision-message[data-error="true"]{color:var(--crimson)}
+      .decision-output{margin:14px 0 0;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--graphite);line-height:1.7}
+      .decision-output strong{color:var(--platinum)}
+      .decision-scenarios{display:grid;gap:8px;margin:14px 0}
+      .decision-scenario{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+      .decision-scenario span{color:var(--muted)}
+      .decision-button{min-height:42px;padding:10px 16px;border:1px solid var(--gold);border-radius:8px;background:var(--gold);color:var(--ink);font:700 .85rem var(--sans);cursor:pointer}
+      .decision-button:hover{filter:brightness(1.08)}
+      .decision-button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+      .decision-guardrail{margin-top:22px;padding:18px 20px;border-left:3px solid var(--gold);background:var(--panel);color:var(--muted);line-height:1.7}
+      .decision-guardrail strong{color:var(--platinum)}
+      @media(max-width:760px){.decision-grid{grid-template-columns:1fr}.decision-table th,.decision-table td{padding:8px 5px}.decision-table{font-size:.82rem}}
+      @media(max-width:420px){.decision-fields{grid-template-columns:1fr}.decision-table input{max-width:64px}}
+    </style>
+  </head>
+  <body data-page="decision-lab">
+    <header class="masthead">
+      <div class="shell nav">
+        <a class="brand" href="index.html"><span class="brand-stamp"><span>JAYARAMSRK</span></span></a>
+        <button class="menu" aria-label="Open navigation">MENU</button>
+        <nav class="navlinks" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="projects.html">Portfolio</a>
+          <a href="decision-lab.html" aria-current="page">Decision methods</a>
+          <a href="https://github.com/JayaramSRK">GitHub profile</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="page-hero">
+        <div class="shell decision-intro">
+          <div class="overline">Decision methods / interactive lab</div>
+          <h1>Make the logic visible.<br><em>Challenge the assumptions.</em></h1>
+          <p>Four small, explainable methods for executive portfolio choices: weighted prioritization, scenario valuation, Monte Carlo risk analysis, and budget-constrained optimization.</p>
+          <p class="decision-footnote">All values and workstreams are synthetic examples for demonstration—not client data, forecasts, or claimed outcomes.</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="shell">
+          <div class="decision-grid">
+            <article class="panel decision-card">
+              <div class="overline">01 / Weighted score</div>
+              <h2>Prioritize a portfolio</h2>
+              <p>Score each option from 1–5. Weighted scoring makes trade-offs explicit; it does not replace judgment or risk review.</p>
+              <div class="decision-fields" aria-label="Scoring weights">
+                <label>Strategic fit weight (%)<input class="decision-input" id="weight-fit" type="number" min="0" max="100" step="1" value="40"></label>
+                <label>Value potential weight (%)<input class="decision-input" id="weight-value" type="number" min="0" max="100" step="1" value="35"></label>
+                <label>Delivery readiness weight (%)<input class="decision-input" id="weight-readiness" type="number" min="0" max="100" step="1" value="25"></label>
+              </div>
+              <div class="table-wrap">
+                <table class="decision-table">
+                  <caption class="decision-footnote">Synthetic options · scores from 1 (low) to 5 (high)</caption>
+                  <thead><tr><th scope="col">Option</th><th scope="col">Fit</th><th scope="col">Value</th><th scope="col">Ready</th></tr></thead>
+                  <tbody>
+                    <tr data-priority="Platform resilience"><th scope="row">Platform resilience</th><td><input aria-label="Platform resilience strategic fit" type="number" min="1" max="5" step="1" value="4"></td><td><input aria-label="Platform resilience value potential" type="number" min="1" max="5" step="1" value="3"></td><td><input aria-label="Platform resilience delivery readiness" type="number" min="1" max="5" step="1" value="5"></td></tr>
+                    <tr data-priority="AI service desk pilot"><th scope="row">AI service desk pilot</th><td><input aria-label="AI service desk pilot strategic fit" type="number" min="1" max="5" step="1" value="5"></td><td><input aria-label="AI service desk pilot value potential" type="number" min="1" max="5" step="1" value="4"></td><td><input aria-label="AI service desk pilot delivery readiness" type="number" min="1" max="5" step="1" value="3"></td></tr>
+                    <tr data-priority="Workflow automation"><th scope="row">Workflow automation</th><td><input aria-label="Workflow automation strategic fit" type="number" min="1" max="5" step="1" value="3"></td><td><input aria-label="Workflow automation value potential" type="number" min="1" max="5" step="1" value="5"></td><td><input aria-label="Workflow automation delivery readiness" type="number" min="1" max="5" step="1" value="4"></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p id="priority-message" class="decision-message" role="status" aria-live="polite"></p>
+              <ol id="priority-results" class="decision-results" aria-label="Prioritized options"></ol>
+            </article>
+
+            <article class="panel decision-card">
+              <div class="overline">02 / Scenario + sensitivity</div>
+              <h2>Stress-test a business case</h2>
+              <p>Compare discounted value under downside, base, and upside benefit assumptions. The break-even line shows the annual benefit needed for zero NPV.</p>
+              <div class="decision-fields">
+                <label>One-time investment ($M)<input class="decision-input" id="case-cost" type="number" min="0" step="0.1" value="1.2"></label>
+                <label>Annual net benefit ($M)<input class="decision-input" id="case-benefit" type="number" min="0" step="0.05" value="0.55"></label>
+                <label>Discount rate (%)<input class="decision-input" id="case-rate" type="number" min="0" max="100" step="0.5" value="10"></label>
+                <label>Evaluation period (years)<input class="decision-input" id="case-years" type="number" min="1" max="20" step="1" value="3"></label>
+              </div>
+              <p id="scenario-message" class="decision-message" role="status" aria-live="polite"></p>
+              <div id="scenario-results" class="decision-scenarios" aria-live="polite"></div>
+              <p id="break-even-result" class="decision-output"></p>
+            </article>
+
+            <article class="panel decision-card">
+              <div class="overline">03 / Monte Carlo</div>
+              <h2>See a range of outcomes</h2>
+              <p>Sample triangular distributions for annual benefit and initial cost. A fixed seed makes this 10,000-run demonstration reproducible.</p>
+              <div class="decision-fields">
+                <label>Annual benefit low ($M)<input class="decision-input" id="mc-benefit-low" type="number" min="0" step="0.05" value="0.35"></label>
+                <label>Most likely benefit ($M)<input class="decision-input" id="mc-benefit-mode" type="number" min="0" step="0.05" value="0.55"></label>
+                <label>Annual benefit high ($M)<input class="decision-input" id="mc-benefit-high" type="number" min="0" step="0.05" value="0.8"></label>
+                <label>Cost low ($M)<input class="decision-input" id="mc-cost-low" type="number" min="0" step="0.05" value="0.9"></label>
+                <label>Most likely cost ($M)<input class="decision-input" id="mc-cost-mode" type="number" min="0" step="0.05" value="1.2"></label>
+                <label>Cost high ($M)<input class="decision-input" id="mc-cost-high" type="number" min="0" step="0.05" value="1.6"></label>
+                <label>Discount rate (%)<input class="decision-input" id="mc-rate" type="number" min="0" max="100" step="0.5" value="10"></label>
+                <label>Evaluation period (years)<input class="decision-input" id="mc-years" type="number" min="1" max="20" step="1" value="3"></label>
+              </div>
+              <button class="decision-button" id="simulate-button" type="button">Run 10,000 scenarios</button>
+              <p id="simulation-message" class="decision-message" role="status" aria-live="polite"></p>
+              <div id="simulation-results" class="decision-output" aria-live="polite"></div>
+            </article>
+
+            <article class="panel decision-card">
+              <div class="overline">04 / Exact knapsack</div>
+              <h2>Optimize within a budget</h2>
+              <p>Choose the combination with the highest illustrative value under a fixed budget. This exhaustive 0/1 knapsack search is exact for this small set.</p>
+              <label class="decision-fields">Available budget ($M)<input class="decision-input" id="portfolio-budget" type="number" min="0" step="0.1" value="1.8"></label>
+              <div class="table-wrap">
+                <table class="decision-table">
+                  <caption class="decision-footnote">Synthetic workstreams · cost and value in $M</caption>
+                  <thead><tr><th scope="col">Workstream</th><th scope="col">Cost</th><th scope="col">Value</th></tr></thead>
+                  <tbody>
+                    <tr data-investment="Reliability"><th scope="row">Reliability</th><td><input aria-label="Reliability cost in millions" type="number" min="0" step="0.1" value="0.9"></td><td><input aria-label="Reliability value in millions" type="number" min="0" step="0.1" value="1.5"></td></tr>
+                    <tr data-investment="Analytics"><th scope="row">Analytics</th><td><input aria-label="Analytics cost in millions" type="number" min="0" step="0.1" value="0.7"></td><td><input aria-label="Analytics value in millions" type="number" min="0" step="0.1" value="1.15"></td></tr>
+                    <tr data-investment="Responsible AI intake"><th scope="row">Responsible AI intake</th><td><input aria-label="Responsible AI intake cost in millions" type="number" min="0" step="0.1" value="0.5"></td><td><input aria-label="Responsible AI intake value in millions" type="number" min="0" step="0.1" value="0.85"></td></tr>
+                    <tr data-investment="Automation"><th scope="row">Automation</th><td><input aria-label="Automation cost in millions" type="number" min="0" step="0.1" value="0.8"></td><td><input aria-label="Automation value in millions" type="number" min="0" step="0.1" value="1.2"></td></tr>
+                    <tr data-investment="Data quality"><th scope="row">Data quality</th><td><input aria-label="Data quality cost in millions" type="number" min="0" step="0.1" value="0.4"></td><td><input aria-label="Data quality value in millions" type="number" min="0" step="0.1" value="0.6"></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p id="optimization-message" class="decision-message" role="status" aria-live="polite"></p>
+              <div id="optimization-results" class="decision-output" aria-live="polite"></div>
+            </article>
+          </div>
+          <aside class="decision-guardrail"><strong>Decision-quality guardrail</strong><br>These demos teach mechanics, not prescribe decisions. Replace sample inputs with permissioned, decision-grade data; record owners, assumptions, uncertainty, dependencies, and downside cases. Do not enter confidential information here.</aside>
+        </div>
+      </section>
+    </main>
+    <footer class="footer"><div class="shell footer-inner"><span>JAYARAMSRK / Decision methods lab</span><span>Synthetic inputs · transparent assumptions · human decision owner</span></div></footer>
+    <script src="app.js"></script>
+    <script type="module" src="decision-methods.js"></script>
+  </body>
+</html>
