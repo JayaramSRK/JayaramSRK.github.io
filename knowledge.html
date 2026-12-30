@@ -214,6 +214,18 @@
             <p class="category-summary">${escapeHtml(category.summary)}</p>
             <div class="issuer-list" aria-label="Issuing and learning organizations">${issuerMarks(allIds)}</div>
             <div class="credential-insight">
+              <h4>Market relevance</h4>
+              <p>${escapeHtml(category.marketRelevance)}</p>
+            </div>
+            <div class="credential-insight">
+              <h4>Portfolio analysis</h4>
+              <p>${escapeHtml(category.analysis)}</p>
+            </div>
+            <div class="credential-insight">
+              <h4>Learning takeaways</h4>
+              <p>${escapeHtml(category.lessonsLearned)}</p>
+            </div>
+            <div class="credential-insight">
               <h4>Business relevance</h4>
               <p>${escapeHtml(category.businessImpact)}</p>
             </div>

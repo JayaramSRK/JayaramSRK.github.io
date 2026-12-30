@@ -16,7 +16,7 @@ Portfolio case studies are driven by `data/projects.json`. Each scenario include
 
 See [case-study evidence and decision methods](docs/case-study-evidence.md) for the evidence standard and practical analysis techniques used to frame scenarios. Pareto, sensitivity, scenario, and probabilistic methods are decision aids; their assumptions and limits should travel with every conclusion.
 
-The learning and credentials page is driven by `data/credentials.json`. It separates courses, introductory learning, training series, simulations, accreditations, and credentials by type. Completion titles are published as supplied by the profile owner; issuer icons are visual identifiers, not independent verification. Business impact and ROI sections describe potential measures, not claimed results.
+The learning and credentials page is driven by `data/credentials.json`. It separates courses, introductory learning, training series, simulations, accreditations, and credentials by type, and organizes 39 unique records across 12 capability areas. Completion titles are published as supplied by the profile owner; issuer icons are visual identifiers, not independent verification. Market relevance, lessons, business impact, and ROI sections describe learning context and potential measures, not claimed results.
 
 The home-page introduction uses browser speech synthesis only after a visitor presses play; the accompanying transcript is always available. The voice depends on the visitor's device and browser.
 
